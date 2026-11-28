@@ -217,6 +217,15 @@ a {
   box-shadow: 0 2px 12px rgba(37, 99, 235, 0.12);
 }
 
+.card__cover {
+  width: 100%;
+  max-width: 200px;
+  display: block;
+  margin: 0 auto 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
 /* Form */
 .form {
   display: flex;
