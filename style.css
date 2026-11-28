@@ -226,6 +226,46 @@ a {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
 }
 
+.card--wide {
+  grid-column: 1 / -1;
+}
+
+.book-list {
+  list-style: none;
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.book {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.book__cover {
+  width: 64px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.book__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.book__info span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.book__info a {
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+
 /* Form */
 .form {
   display: flex;
