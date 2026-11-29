@@ -31,14 +31,15 @@ if (lessonSearch) {
   card.appendChild(noResult);
 
   lessonSearch.addEventListener('input', () => {
-    const query = lessonSearch.value.trim().toLowerCase();
+    const words = lessonSearch.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let total = 0;
 
     groups.forEach((list) => {
       let visible = 0;
 
       list.querySelectorAll('li').forEach((item) => {
-        const match = !query || item.textContent.toLowerCase().includes(query);
+        const text = item.textContent.toLowerCase();
+        const match = words.length === 0 || words.every((word) => text.includes(word));
         item.hidden = !match;
         if (match) visible++;
       });
