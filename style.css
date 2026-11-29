@@ -234,8 +234,18 @@ a {
   list-style: none;
   display: grid;
   gap: 1rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   padding: 0;
+}
+
+.card h4 {
+  margin: 1.5rem 0 0;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.card h4 + .lesson-list {
+  margin-top: 0.75rem;
 }
 
 .lesson-list li {
