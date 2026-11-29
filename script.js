@@ -19,6 +19,7 @@ form.addEventListener('submit', (event) => {
 });
 
 const lessonSearch = document.getElementById('lesson-search');
+const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 if (lessonSearch) {
   const card = lessonSearch.closest('.card');
@@ -31,14 +32,14 @@ if (lessonSearch) {
   card.appendChild(noResult);
 
   lessonSearch.addEventListener('input', () => {
-    const words = lessonSearch.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const words = normalize(lessonSearch.value.trim().toLowerCase()).split(/\s+/).filter(Boolean);
     let total = 0;
 
     groups.forEach((list) => {
       let visible = 0;
 
       list.querySelectorAll('li').forEach((item) => {
-        const text = item.textContent.toLowerCase();
+        const text = normalize(item.textContent.toLowerCase());
         const match = words.length === 0 || words.every((word) => text.includes(word));
         item.hidden = !match;
         if (match) visible++;
