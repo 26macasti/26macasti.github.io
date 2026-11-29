@@ -230,6 +230,20 @@ a {
   grid-column: 1 / -1;
 }
 
+.lesson-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 0;
+}
+
+.lesson-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
 .book-list {
   list-style: none;
   display: grid;
