@@ -17,3 +17,39 @@ form.addEventListener('submit', (event) => {
   status.textContent = 'Grazie! Il tuo messaggio è stato registrato (demo: collega qui il tuo backend o un servizio email).';
   form.reset();
 });
+
+const lessonSearch = document.getElementById('lesson-search');
+
+if (lessonSearch) {
+  const card = lessonSearch.closest('.card');
+  const groups = card.querySelectorAll('.lesson-list');
+  const noResult = document.createElement('p');
+
+  noResult.className = 'lesson-no-results';
+  noResult.textContent = 'Nessuna lezione trovata con questo termine.';
+  noResult.hidden = true;
+  card.appendChild(noResult);
+
+  lessonSearch.addEventListener('input', () => {
+    const query = lessonSearch.value.trim().toLowerCase();
+    let total = 0;
+
+    groups.forEach((list) => {
+      let visible = 0;
+
+      list.querySelectorAll('li').forEach((item) => {
+        const match = !query || item.textContent.toLowerCase().includes(query);
+        item.hidden = !match;
+        if (match) visible++;
+      });
+
+      total += visible;
+      list.hidden = visible === 0;
+
+      const heading = list.previousElementSibling;
+      if (heading && heading.tagName === 'H4') heading.hidden = visible === 0;
+    });
+
+    noResult.hidden = total !== 0;
+  });
+}
