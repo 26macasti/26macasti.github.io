@@ -325,6 +325,55 @@ a {
   margin-top: 0.15rem;
 }
 
+/* Sitografia */
+.site-list {
+  list-style: none;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.site {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.site__media {
+  margin: 0;
+  flex-shrink: 0;
+  width: 280px;
+}
+
+.site__media img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid #e3e6ea;
+}
+
+.site__media figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+.site__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.site__info span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site__info a {
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+
 /* Form */
 .form {
   display: flex;
@@ -376,6 +425,14 @@ a {
 
 /* Mobile */
 @media (max-width: 720px) {
+  .site {
+    flex-direction: column;
+  }
+
+  .site__media {
+    width: 100%;
+  }
+
   .nav__toggle {
     display: block;
   }
